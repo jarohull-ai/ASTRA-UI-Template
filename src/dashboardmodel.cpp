@@ -15,7 +15,7 @@ DashboardModel::DashboardModel(QString settingsOrganization, QString settingsApp
     : QObject(parent),
       m_settings(std::move(settingsOrganization), std::move(settingsApplication)),
       m_historyLength(std::max(2, historyLength)) {
-    m_glass = std::clamp(m_settings.value("glass", .83).toDouble(), .45, .98);
+    m_glass = std::clamp(m_settings.value("glass", .42).toDouble(), .05, .96);
     m_scheme = m_settings.value("palette", "omarchy").toString();
     // A saved layout wins; on first run every metric defaults on or off as
     // addMetric() asked, so no tiles need to exist before the app first runs.
@@ -140,7 +140,7 @@ void DashboardModel::save() {
 }
 
 void DashboardModel::setGlass(double v) {
-    m_glass = std::clamp(v, .45, .98);
+    m_glass = std::clamp(v, .05, .96);
     save();
 }
 
@@ -189,7 +189,7 @@ void DashboardModel::reset() {
     m_order.clear();
     for (const auto &entry : m_catalog)
         m_order.append(entry.toMap().value("id").toString());
-    m_glass = .83;
+    m_glass = .42;
     m_scheme = "omarchy";
     m_history.clear();
     save();

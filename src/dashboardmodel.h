@@ -132,7 +132,7 @@ private:
     QMap<QString, QString> m_colors;
     QVariantMap m_strip;
     QString m_accent = "#31f7a5", m_scheme = "omarchy";
-    double m_glass = .83;
+    double m_glass = .42;
     bool m_paused = false, m_sampling = false, m_savedLayout = false;
     int m_historyLength;
     QString m_title = "Dashboard", m_subtitle = "Live telemetry", m_mark = "Δ";

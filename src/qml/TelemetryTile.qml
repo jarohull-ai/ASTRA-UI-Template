@@ -15,7 +15,7 @@ Rectangle {
     property var metric: ({})
     property color accent: "#31f7a5"
     property bool editing: false
-    property real glass: .83
+    property real glass: .42
     property int serial: 0
     // Chart axis. 100 for percentages, or a metric-specific maximum.
     property real scaleMax: 100
@@ -26,7 +26,7 @@ Rectangle {
     signal moveRequested(int direction)
 
     radius: 18
-    color: Qt.rgba(.035, .065, .085, glass)
+    color: Qt.rgba(.03, .05, .07, Math.min(.92, glass * .65 + .06))
     border.color: Qt.rgba(accent.r, accent.g, accent.b, .20)
     border.width: 1
     clip: true
@@ -34,9 +34,9 @@ Rectangle {
     Rectangle {
         anchors.fill: parent; radius: parent.radius
         gradient: Gradient {
-            GradientStop { position: 0; color: "#15bce4ed" }
-            GradientStop { position: .48; color: "#027cabb5" }
-            GradientStop { position: 1; color: "#0a000000" }
+            GradientStop { position: 0; color: Qt.rgba(1, 1, 1, .045) }
+            GradientStop { position: .45; color: Qt.rgba(1, 1, 1, 0) }
+            GradientStop { position: 1; color: Qt.rgba(0, 0, 0, .08) }
         }
     }
     Rectangle { x: 22; y: 0; width: parent.width - 44; height: 1; color: Qt.rgba(.8, 1, 1, .25) }

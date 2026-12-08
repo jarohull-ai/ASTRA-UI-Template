@@ -29,7 +29,7 @@ Rectangle {
 
     property var s: ({})
     property color accent: "#31f7a5"
-    property real glass: .83
+    property real glass: .42
 
     readonly property bool ready: s.ready === true
     readonly property color healthColor: s.seriesColor !== undefined ? s.seriesColor : "#6be38b"
@@ -49,7 +49,7 @@ Rectangle {
                                      : "#6f8f99"
 
     radius: 18
-    color: Qt.rgba(.035, .065, .085, glass)
+    color: Qt.rgba(.03, .05, .07, Math.min(.92, glass * .65 + .06))
     border.color: Qt.rgba(accent.r, accent.g, accent.b, .20)
     border.width: 1
     clip: true
@@ -61,9 +61,9 @@ Rectangle {
     Rectangle {
         anchors.fill: parent; radius: parent.radius
         gradient: Gradient {
-            GradientStop { position: 0; color: "#15bce4ed" }
-            GradientStop { position: .48; color: "#027cabb5" }
-            GradientStop { position: 1; color: "#0a000000" }
+            GradientStop { position: 0; color: Qt.rgba(1, 1, 1, .045) }
+            GradientStop { position: .45; color: Qt.rgba(1, 1, 1, 0) }
+            GradientStop { position: 1; color: Qt.rgba(0, 0, 0, .08) }
         }
     }
     Rectangle { x: 22; y: 0; width: parent.width - 44; height: 1; color: Qt.rgba(.8, 1, 1, .25) }

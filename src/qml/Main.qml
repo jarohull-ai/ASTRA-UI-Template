@@ -39,7 +39,7 @@ ApplicationWindow {
     Rectangle {
         anchors.fill: parent
         radius: 22
-        color: Qt.rgba(.018, .035, .055, feed.glass)
+        color: Qt.rgba(.015, .025, .038, feed.glass * .72)
         border.color: "#31444d"
         clip: true
 
@@ -223,7 +223,7 @@ ApplicationWindow {
                 onActivated: feed.palette = ["omarchy", "ice", "amber"][currentIndex]
             }
             Text { text: qsTr("Glass density"); color: win.accent; font.pixelSize: 13 }
-            Slider { Layout.fillWidth: true; from: .45; to: .98; value: feed.glass; onMoved: feed.glass = value }
+            Slider { Layout.fillWidth: true; from: .05; to: .96; value: feed.glass; onMoved: feed.glass = value }
             Text {
                 text: qsTr("Transparency is real. Background blur depends on your Hyprland settings.")
                 color: "#8eaab5"; font.pixelSize: 12; wrapMode: Text.WordWrap; Layout.fillWidth: true
